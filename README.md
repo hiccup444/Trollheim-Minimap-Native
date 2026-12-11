@@ -11,7 +11,14 @@ I use two Windows DLLs in the Trollheim: Gnomes minimap. This repository contain
 
 ## Build on Windows x64
 
-1. Install Visual Studio 2022 with Desktop development with C++, the x64 MSVC v143 tools and Windows SDK 10.0.22621.0. Install Python 3 and Unreal Engine 5.7.4 with engine source and the Win64 game target.
+1. Install Visual Studio 2022 with Desktop development with C++, the x64 MSVC v143 toolset **14.43.34808** and Windows SDK **10.0.26100.0**. Install Python 3 and Unreal Engine 5.7.4 with engine source and the Win64 game target. In a fresh Command Prompt, select the release toolchain as shown below. Adjust the Visual Studio installation path if you use another edition.
+
+   ```bat
+   call "%ProgramFiles%\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat" 10.0.26100.0 -vcvars_ver=14.43.34808
+   echo MSVC %VCToolsVersion%  Windows SDK %WindowsSDKVersion%
+   ```
+
+   Check that the output shows both versions above, then use that prompt for the build.
 2. In Unreal Editor, create a blank C++ project. Build its **Development Editor / Win64** target once in Visual Studio. In the project's `Intermediate\Build\Win64\x64` folder, find `SharedDefinitions.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h`. The build script uses this local UnrealBuildTool header and sets the non-editor switches for the packaged game. For example, from the project folder run `dir /s /b Intermediate\SharedDefinitions.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h`.
 3. Get the UE4SS 4.0.0 headers and fmt 11.2.0 headers. Clone each dependency from an x64 developer prompt.
 
